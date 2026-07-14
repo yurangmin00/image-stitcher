@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>이미지 이어붙이기 편집기</title>
+  <style>
+:root{--violet:#5b3df5;--violet-2:#7359ff;--ink:#17181c;--muted:#747884;--line:#e3e5ea;--panel:#fff;--bg:#f5f6f8;--danger:#ef4444;--shadow:0 1px 2px rgba(24,29,41,.04)}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0;overflow:hidden}body{font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:20px}.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:20px}.brand-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#efeaff;color:var(--violet);font-weight:800}.top-actions{display:flex;gap:8px}.right-actions{margin-left:auto}.button,.icon-button,.zoom-button,.text-button{border:1px solid var(--line);background:#fff;color:#32343a;border-radius:8px;min-height:36px;padding:0 14px}.button:hover,.icon-button:hover,.zoom-button:hover{border-color:#b9b0fa;background:#faf9ff}.icon-button{width:36px;padding:0;display:inline-grid;place-items:center}.text-button{border-color:transparent;min-height:32px}.text-button:hover{color:var(--violet);background:#f4f1ff}.primary{color:#fff;border-color:var(--violet);background:linear-gradient(135deg,var(--violet),#6b43ee)}.primary:hover{background:linear-gradient(135deg,#4c2ee6,#6336e5);border-color:#4c2ee6}.primary-soft{color:var(--violet);border-color:#d9d2ff;background:#f4f1ff}.secondary{color:var(--violet);border-color:#9788ff}.workspace{height:calc(100dvh - 98px);padding:10px;display:grid;grid-template-columns:minmax(280px,360px) minmax(440px,1fr) minmax(350px,460px);gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0;min-height:0;box-shadow:var(--shadow);overflow:hidden}.panel-heading,.preview-heading{height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.muted{color:var(--muted);font-size:13px}.image-panel{display:flex;flex-direction:column}.image-list{padding:10px 12px;overflow:auto;display:flex;flex-direction:column;gap:8px}.image-card{border:1px solid var(--line);border-radius:9px;padding:8px;display:grid;grid-template-columns:30px 58px 1fr;gap:8px;align-items:center;background:#fff;transition:.15s}.image-card.selected{border-color:#9f91ff;box-shadow:0 0 0 2px #eeeaff}.image-card.dragging{opacity:.45}.order-badge{align-self:start;width:24px;height:24px;border-radius:999px;background:#eef2ff;color:#5670db;display:grid;place-items:center}.thumb{width:58px;height:76px;border-radius:5px;object-fit:cover;background:#eef0f4}.image-meta{min-width:0}.file-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dimensions{color:var(--muted);font-size:12px;margin-top:5px}.card-actions{display:flex;align-items:center;gap:2px;margin-top:8px}.card-actions button{width:28px;height:28px;border:0;background:transparent;border-radius:6px;color:#747884;padding:0}.card-actions button:hover{background:#f1f2f5;color:var(--violet)}.card-actions .delete:hover{color:var(--danger);background:#fff0f0}.drag-handle{cursor:grab;color:#858996}.empty-list{margin:auto;padding:28px;display:flex;align-items:center;text-align:center;flex-direction:column;gap:10px;color:var(--muted)}.empty-list strong{color:#34363c}.empty-icon,.empty-preview-icon{font-size:34px;color:#8b78ff}.tip{margin:auto 16px 16px;padding:13px;background:#fffaf0;border:1px solid #f1e6ce;border-radius:8px;font-size:12px;color:#5f5a50}.preview-panel{display:flex;flex-direction:column}.preview-heading strong{font-size:16px}.zoom-toolbar{height:48px;display:flex;justify-content:center;align-items:center;gap:0}.zoom-button{border-radius:0;min-width:60px;border-right:0}.zoom-toolbar .icon-button:first-child{border-radius:8px 0 0 8px}.zoom-toolbar .icon-button:last-child{border-radius:0 8px 8px 0}.zoom-button.active,.icon-button.active{color:var(--violet);border-color:#b7aafc;background:#f1eeff}.preview-viewport{flex:1;position:relative;margin:0 16px;border:1px solid var(--line);border-radius:7px;overflow:auto;min-height:0}.checkerboard{background-color:#fff;background-image:linear-gradient(45deg,#edf0f3 25%,transparent 25%),linear-gradient(-45deg,#edf0f3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#edf0f3 75%),linear-gradient(-45deg,transparent 75%,#edf0f3 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}.canvas-wrap{min-width:100%;min-height:100%;display:grid;place-items:center;padding:24px;position:relative}#previewCanvas{display:none;max-width:none;box-shadow:0 6px 24px rgba(31,35,45,.12)}.empty-preview{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;color:var(--muted)}.empty-preview strong{font-size:17px;color:#3f4249}.preview-stats{height:38px;display:flex;align-items:center;gap:18px;padding:0 16px;color:var(--muted);font-size:12px}.settings-panel{display:flex;flex-direction:column}.settings-title{font-size:16px}.settings-scroll{overflow:auto;min-height:0}.setting-group{padding:13px 20px;border-bottom:1px solid var(--line)}.setting-group h3{font-size:13px;margin:0 0 11px;font-weight:700}.segmented{display:grid;border:1px solid var(--line);border-radius:7px;overflow:hidden}.segmented.two{grid-template-columns:1fr 1fr}.segmented button{min-height:38px;border:0;background:#fff;color:#484b52}.segmented button.active{background:linear-gradient(135deg,var(--violet),var(--violet-2));color:#fff}select,input[type=text],input[type=number]{height:36px;border:1px solid #dfe1e6;border-radius:7px;background:#fff;padding:0 10px;min-width:0}select{width:100%}.field-row,.range-row,.toggle-row{display:flex;align-items:center;gap:8px;margin-top:9px}.field-row>span:first-child,.range-row>span:first-child{min-width:72px;color:#5e616a}.field-row input[type=text]{flex:1}.number{width:74px}.range-row input[type=range]{flex:1}.field-row input[type=color]{width:34px;height:30px;padding:3px;border:1px solid var(--line);border-radius:6px;background:#fff}.toggle-row input,.check-inline input{accent-color:var(--violet)}.radio-row{display:flex;gap:20px;margin-top:10px;padding-left:79px}.radio-row input{accent-color:var(--violet)}.sub-options{transition:.15s}.sub-options.disabled{opacity:.42;pointer-events:none}.margin-grid{display:grid;grid-template-columns:1fr 1fr 36px;gap:8px}.margin-grid label{display:grid;grid-template-columns:auto 1fr auto;gap:5px;align-items:center;color:#656871}.margin-grid input{width:100%}.margin-grid .icon-button{grid-row:1/3;grid-column:3;align-self:center}.warning-box{margin:10px 16px 0;padding:10px 12px;border-radius:7px;background:#fff7e5;border:1px solid #f1d28b;color:#805c12;font-size:12px}.save-area{padding:12px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line);background:#fff}.save-button{height:46px}.save-status{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px;min-height:0}.statusbar{height:34px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:0 14px;color:var(--muted);font-size:12px}.status-spacer{flex:1}.status-button{border:0;background:transparent;color:#747884}.drop-overlay{position:fixed;inset:64px 0 34px;background:rgba(78,52,225,.12);backdrop-filter:blur(2px);z-index:20;display:none;place-items:center}.drop-overlay.show{display:grid}.drop-overlay div{font-size:22px;font-weight:700;color:var(--violet);padding:30px 44px;background:#fff;border:2px dashed #7b65fa;border-radius:16px;box-shadow:0 18px 50px rgba(63,40,190,.22)}.toast{position:fixed;left:50%;bottom:52px;transform:translate(-50%,20px);background:#202229;color:#fff;padding:11px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}dialog{border:0;border-radius:14px;padding:0;box-shadow:0 24px 80px rgba(0,0,0,.2);max-width:440px}dialog::backdrop{background:rgba(20,21,25,.38)}dialog form{padding:26px;position:relative}dialog h2{margin:0 0 16px}dialog li{margin:8px 0}dialog p{color:#60636c;line-height:1.55}.dialog-close{position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:24px}kbd{border:1px solid #ccd0d8;background:#f6f7f9;border-radius:4px;padding:1px 5px}.mobile-tabs{display:none}
+@media (max-width:1080px){.brand strong{display:none}.workspace{grid-template-columns:270px 1fr 350px}.topbar{gap:10px;padding:0 10px}.button{padding:0 10px}.top-actions .button:nth-child(3),.top-actions .button:nth-child(4),.right-actions{display:none}}
+@media (max-width:760px){body{font-size:14px}.topbar{height:56px}.brand strong{display:block;font-size:16px}.top-actions{margin-left:auto}.top-actions .button{display:none}.top-actions #pickMany{display:block}.mobile-tabs{height:44px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid var(--line)}.mobile-tab{border:0;background:#fff;color:var(--muted)}.mobile-tab.active{color:var(--violet);font-weight:700;border-bottom:2px solid var(--violet)}.workspace{height:calc(100dvh - 134px);display:block;padding:0}.panel{display:none;height:100%;border:0;border-radius:0}.panel.active-mobile{display:flex}.preview-viewport{margin:0 8px}.preview-stats{overflow:auto;white-space:nowrap}.settings-panel{padding-bottom:76px}.save-area{position:fixed;left:0;right:0;bottom:0;z-index:12;box-shadow:0 -4px 18px rgba(0,0,0,.08);grid-template-columns:1fr 1fr;padding:8px}.settings-scroll{padding-bottom:10px}.statusbar{display:none}.drop-overlay{inset:100px 0 0}.image-list{padding-bottom:70px}.tip{display:none}.image-card{grid-template-columns:30px 64px 1fr}.thumb{width:64px}.margin-grid{grid-template-columns:1fr 1fr 38px}.save-status{display:none}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">▧</span><strong>이미지 이어붙이기 편집기</strong></div>
+    <div class="top-actions">
+      <button class="button" id="pickOne">↑ 파일 선택</button>
+      <button class="button" id="pickMany">▣ 여러 파일 선택</button>
+      <button class="button" id="pasteButton">▢ 붙여넣기</button>
+      <button class="button" id="sampleButton">⌘ 샘플 이미지</button>
+    </div>
+    <div class="top-actions right-actions">
+      <button class="button" id="resetButton">⊕ 새로 만들기</button>
+      <button class="button" id="openProject">▱ 열기</button>
+      <button class="icon-button" id="helpButton" aria-label="도움말">?</button>
+    </div>
+    <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+  </header>
+
+  <div class="mobile-tabs" role="tablist">
+    <button class="mobile-tab active" data-mobile-panel="preview">미리보기</button>
+    <button class="mobile-tab" data-mobile-panel="images">이미지</button>
+    <button class="mobile-tab" data-mobile-panel="settings">설정</button>
+  </div>
+
+  <main class="workspace" id="dropZone">
+    <aside class="panel image-panel" data-panel="images">
+      <div class="panel-heading">
+        <div><strong>이미지 목록</strong> <span id="imageCount" class="muted">(0)</span></div>
+        <button class="text-button" id="clearAll">전체 삭제</button>
+      </div>
+      <div id="imageList" class="image-list"></div>
+      <div id="emptyList" class="empty-list">
+        <div class="empty-icon">▧</div>
+        <strong>이미지를 추가해 주세요</strong>
+        <span>파일을 끌어놓거나 붙여넣을 수도 있어요.</span>
+        <button class="button primary-soft" id="emptyPick">이미지 선택</button>
+      </div>
+      <div class="tip">💡 <b>팁:</b> 이미지를 드래그하여 순서를 변경할 수 있습니다.</div>
+    </aside>
+
+    <section class="panel preview-panel active-mobile" data-panel="preview">
+      <div class="preview-heading">
+        <strong>미리보기</strong>
+        <span class="muted" id="actualSize">이미지를 추가하면 실제 크기가 표시됩니다.</span>
+      </div>
+      <div class="zoom-toolbar" aria-label="미리보기 배율">
+        <button class="icon-button" id="zoomOut" aria-label="축소">−</button>
+        <button data-zoom="fit" class="zoom-button active">맞춤</button>
+        <button data-zoom="0.25" class="zoom-button">25%</button>
+        <button data-zoom="0.5" class="zoom-button">50%</button>
+        <button data-zoom="1" class="zoom-button">100%</button>
+        <button data-zoom="2" class="zoom-button">200%</button>
+        <button class="icon-button" id="zoomIn" aria-label="확대">＋</button>
+      </div>
+      <div id="previewViewport" class="preview-viewport checkerboard">
+        <div id="canvasWrap" class="canvas-wrap">
+          <canvas id="previewCanvas" width="1" height="1"></canvas>
+          <div id="emptyPreview" class="empty-preview">
+            <span class="empty-preview-icon">▧</span>
+            <strong>이어붙일 이미지를 불러오세요</strong>
+            <span>PNG, JPG, WEBP · 여러 장을 한 번에 선택할 수 있어요.</span>
+            <button class="button primary" id="previewPick">파일 선택</button>
+          </div>
+        </div>
+      </div>
+      <div class="preview-stats">
+        <span id="outputSize">출력 크기: —</span><span id="pixelCount">총 픽셀: —</span><span id="statCount">이미지 개수: 0</span>
+      </div>
+    </section>
+
+    <aside class="panel settings-panel" data-panel="settings">
+      <div class="panel-heading settings-title"><strong>설정</strong></div>
+      <div class="settings-scroll">
+        <section class="setting-group">
+          <h3>1. 배치 방향</h3>
+          <div class="segmented two">
+            <button data-direction="vertical" class="active">↕ 세로 (위 → 아래)</button>
+            <button data-direction="horizontal">↔ 가로 (왼쪽 → 오른쪽)</button>
+          </div>
+        </section>
+        <section class="setting-group">
+          <h3>2. 이미지 크기 맞추기</h3>
+          <select id="fitMode">
+            <option value="first">첫 번째 이미지의 너비에 맞추기</option>
+            <option value="largest">가장 큰 이미지의 너비에 맞추기</option>
+            <option value="smallest">가장 작은 이미지의 너비에 맞추기</option>
+            <option value="original">원본 크기 유지</option>
+            <option value="custom">사용자 지정 크기에 맞추기</option>
+          </select>
+          <label class="field-row" id="customSizeRow" hidden><span id="customSizeLabel">너비</span><input id="customSize" type="number" min="1" value="1200"><span>px</span></label>
+        </section>
+        <section class="setting-group">
+          <h3>3. 이미지 사이 간격</h3>
+          <label class="range-row"><span>간격</span><input id="gapNumber" class="number" type="number" min="0" max="1000" value="0"><span>px</span><input id="gapRange" type="range" min="0" max="100" value="0"></label>
+          <label class="field-row"><span>간격 색상</span><input id="gapColor" type="color" value="#ffffff"><label class="check-inline"><input id="transparentGap" type="checkbox"> 투명</label></label>
+        </section>
+        <section class="setting-group">
+          <h3>4. 테두리</h3>
+          <label class="toggle-row"><input id="borderEnabled" type="checkbox"><span>테두리 사용</span></label>
+          <div id="borderOptions" class="sub-options disabled">
+            <label class="range-row"><span>두께</span><input id="borderNumber" class="number" type="number" min="0" max="200" value="2"><span>px</span><input id="borderRange" type="range" min="0" max="40" value="2"></label>
+            <label class="field-row"><span>색상</span><input id="borderColor" type="color" value="#111111"></label>
+            <div class="radio-row"><label><input type="radio" name="borderPosition" value="inside" checked> 안쪽</label><label><input type="radio" name="borderPosition" value="outside"> 바깥쪽</label></div>
+          </div>
+        </section>
+        <section class="setting-group">
+          <h3>5. 둥근 모서리</h3>
+          <label class="toggle-row"><input id="roundedEnabled" type="checkbox"><span>둥근 모서리 사용</span></label>
+          <div id="roundedOptions" class="sub-options disabled">
+            <label class="range-row"><span>반지름</span><input id="radiusNumber" class="number" type="number" min="0" max="500" value="12"><span>px</span><input id="radiusRange" type="range" min="0" max="100" value="12"></label>
+            <label class="field-row"><span>모서리 바깥</span><select id="cornerFill"><option value="background">전체 배경색</option><option value="transparent">투명</option><option value="border">테두리 색상</option></select></label>
+          </div>
+        </section>
+        <section class="setting-group">
+          <h3>6. 바깥 여백</h3>
+          <div class="margin-grid">
+            <label>위<input id="marginTop" type="number" min="0" value="0"><span>px</span></label>
+            <label>아래<input id="marginBottom" type="number" min="0" value="0"><span>px</span></label>
+            <button id="linkMargins" class="icon-button active" aria-label="여백 값 연결">🔗</button>
+            <label>왼쪽<input id="marginLeft" type="number" min="0" value="0"><span>px</span></label>
+            <label>오른쪽<input id="marginRight" type="number" min="0" value="0"><span>px</span></label>
+          </div>
+        </section>
+        <section class="setting-group">
+          <h3>7. 배경</h3>
+          <label class="field-row"><span>배경 색상</span><input id="backgroundColor" type="color" value="#ffffff"></label>
+          <label class="toggle-row"><input id="transparentBackground" type="checkbox"><span>투명 배경 (PNG에서만 지원)</span></label>
+        </section>
+        <section class="setting-group">
+          <h3>8. 저장 설정</h3>
+          <label class="field-row"><span>형식</span><select id="format"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WEBP</option></select></label>
+          <label class="field-row"><span>파일 이름</span><input id="fileName" type="text"></label>
+          <label class="range-row" id="qualityRow" hidden><span>품질</span><input id="qualityNumber" class="number" type="number" min="10" max="100" value="92"><span>%</span><input id="qualityRange" type="range" min="10" max="100" value="92"></label>
+          <label class="field-row"><span>출력 배율</span><select id="outputScale"><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option><option value="0.25">25%</option></select></label>
+          <label class="field-row"><span>분할 저장</span><select id="splitMode"><option value="none">사용 안 함</option><option value="auto">자동 분할</option><option value="height">최대 높이 기준</option><option value="width">최대 너비 기준</option></select></label>
+        </section>
+      </div>
+      <div id="warningBox" class="warning-box" hidden></div>
+      <div class="save-area">
+        <button class="button primary save-button" id="saveButton">저장 (PNG)</button>
+        <button class="button secondary save-button" id="shareButton">공유 또는 저장</button>
+        <span id="saveStatus" class="save-status" aria-live="polite"></span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="footerCount">총 0개 이미지</span><span id="selectedStatus">선택된 항목: 없음</span>
+    <span class="status-spacer"></span>
+    <button id="undoButton" class="status-button" disabled>↶ 실행 취소</button><button id="redoButton" class="status-button" disabled>↷ 다시 실행</button><span>버전 1.0.0</span>
+  </footer>
+
+  <div id="dropOverlay" class="drop-overlay"><div>여기에 이미지를 놓으세요</div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="helpDialog"><form method="dialog"><button class="dialog-close" aria-label="닫기">×</button><h2>빠른 사용법</h2><ol><li>이미지를 여러 장 불러옵니다.</li><li>목록에서 순서와 방향을 정합니다.</li><li>간격, 테두리, 여백을 조절합니다.</li><li>원하는 형식으로 저장합니다.</li></ol><p>이미지는 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p><p><kbd>Ctrl</kbd>+<kbd>Z</kbd> 실행 취소 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장 · <kbd>Delete</kbd> 선택 삭제</p><button class="button primary" value="close">확인</button></form></dialog>
+  <script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const supportedTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
+  const MAX_DIMENSION = 32767;
+  const MAX_PIXELS = 268000000;
+  const MAX_PREVIEW_DIMENSION = 2200;
+  const state = {
+    images: [],
+    selectedId: null,
+    zoom: "fit",
+    marginsLinked: true,
+    busy: false,
+    settings: {
+      direction: "vertical", fitMode: "first", customSize: 1200,
+      gap: 0, gapColor: "#ffffff", transparentGap: false,
+      borderEnabled: false, borderWidth: 2, borderColor: "#111111", borderPosition: "inside",
+      roundedEnabled: false, radius: 12, cornerFill: "background",
+      margins: { top: 0, right: 0, bottom: 0, left: 0 },
+      backgroundColor: "#ffffff", transparentBackground: false,
+      format: "png", quality: .92, outputScale: 1, splitMode: "none"
+    },
+    undo: [], redo: [], layout: null
+  };
+
+  const previewCanvas = $("previewCanvas");
+  const previewCtx = previewCanvas.getContext("2d", { alpha: true });
+  const fileInput = $("fileInput");
+
+  function toast(message) {
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function snapshot() {
+    return {
+      images: state.images.slice(), selectedId: state.selectedId,
+      settings: JSON.parse(JSON.stringify(state.settings)), marginsLinked: state.marginsLinked
+    };
+  }
+
+  function pushHistory() {
+    state.undo.push(snapshot());
+    if (state.undo.length > 60) state.undo.shift();
+    state.redo.length = 0;
+    updateHistoryButtons();
+  }
+
+  function restore(snap) {
+    state.images = snap.images.slice();
+    state.selectedId = snap.selectedId;
+    state.settings = JSON.parse(JSON.stringify(snap.settings));
+    state.marginsLinked = snap.marginsLinked;
+    syncControls();
+    renderAll();
+  }
+
+  function undo() {
+    if (!state.undo.length || state.busy) return;
+    state.redo.push(snapshot());
+    restore(state.undo.pop());
+    updateHistoryButtons();
+  }
+
+  function redo() {
+    if (!state.redo.length || state.busy) return;
+    state.undo.push(snapshot());
+    restore(state.redo.pop());
+    updateHistoryButtons();
+  }
+
+  function updateHistoryButtons() {
+    $("undoButton").disabled = !state.undo.length;
+    $("redoButton").disabled = !state.redo.length;
+  }
+
+  function validFiles(files) {
+    const all = Array.from(files || []);
+    const valid = all.filter(f => supportedTypes.has(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name));
+    if (all.length !== valid.length) toast("PNG, JPG, WEBP 이미지만 불러올 수 있습니다.");
+    return valid;
+  }
+
+  async function decodeFile(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      let source;
+      if ("createImageBitmap" in window) source = await createImageBitmap(file);
+      else {
+        source = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+      return { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, file, name: file.name || "붙여넣은 이미지.png", url, source, width: source.width, height: source.height };
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+  }
+
+  async function addFiles(files) {
+    const valid = validFiles(files);
+    if (!valid.length) return;
+    pushHistory();
+    setStatus("이미지 불러오는 중…");
+    const results = await Promise.allSettled(valid.map(decodeFile));
+    const added = results.filter(r => r.status === "fulfilled").map(r => r.value);
+    state.images.push(...added);
+    if (!state.selectedId && added.length) state.selectedId = added[0].id;
+    if (results.some(r => r.status === "rejected")) toast("일부 이미지를 불러오지 못했습니다.");
+    setStatus("");
+    renderAll();
+  }
+
+  function removeImage(id) {
+    const index = state.images.findIndex(img => img.id === id);
+    if (index < 0) return;
+    pushHistory();
+    state.images.splice(index, 1);
+    if (state.selectedId === id) state.selectedId = state.images[index]?.id || state.images[index - 1]?.id || null;
+    renderAll();
+  }
+
+  function moveImage(id, delta) {
+    const from = state.images.findIndex(img => img.id === id);
+    const to = Math.max(0, Math.min(state.images.length - 1, from + delta));
+    if (from < 0 || from === to) return;
+    pushHistory();
+    const [item] = state.images.splice(from, 1);
+    state.images.splice(to, 0, item);
+    renderAll();
+  }
+
+  function moveToEdge(id, edge) {
+    const from = state.images.findIndex(img => img.id === id);
+    const to = edge === "start" ? 0 : state.images.length - 1;
+    if (from < 0 || from === to) return;
+    pushHistory();
+    const [item] = state.images.splice(from, 1);
+    state.images.splice(to, 0, item);
+    renderAll();
+  }
+
+  function reorderByDrop(fromId, toId) {
+    const from = state.images.findIndex(img => img.id === fromId);
+    const to = state.images.findIndex(img => img.id === toId);
+    if (from < 0 || to < 0 || from === to) return;
+    pushHistory();
+    const [item] = state.images.splice(from, 1);
+    state.images.splice(to, 0, item);
+    renderAll();
+  }
+
+  function renderImageList() {
+    const list = $("imageList");
+    list.replaceChildren();
+    state.images.forEach((img, index) => {
+      const card = document.createElement("article");
+      card.className = `image-card${img.id === state.selectedId ? " selected" : ""}`;
+      card.draggable = true;
+      card.dataset.id = img.id;
+      card.innerHTML = `<div class="order-badge">${index + 1}</div><img class="thumb" alt="" src="${img.url}"><div class="image-meta"><div class="file-name" title="${escapeHtml(img.name)}">${escapeHtml(img.name)}</div><div class="dimensions">${img.width.toLocaleString()} × ${img.height.toLocaleString()}</div><div class="card-actions"><button class="drag-handle" title="드래그하여 정렬" aria-label="드래그하여 정렬">⋮⋮</button><button data-action="start" title="맨 앞으로">⇈</button><button data-action="up" title="앞으로">↑</button><button data-action="down" title="뒤로">↓</button><button data-action="end" title="맨 뒤로">⇊</button><button data-action="delete" class="delete" title="삭제">⌫</button></div></div>`;
+      card.addEventListener("click", e => {
+        state.selectedId = img.id;
+        if (e.target.closest("button")) {
+          const action = e.target.closest("button").dataset.action;
+          if (action === "up") moveImage(img.id, -1);
+          if (action === "down") moveImage(img.id, 1);
+          if (action === "start") moveToEdge(img.id, "start");
+          if (action === "end") moveToEdge(img.id, "end");
+          if (action === "delete") removeImage(img.id);
+        } else renderAll();
+      });
+      card.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", img.id); card.classList.add("dragging"); });
+      card.addEventListener("dragend", () => card.classList.remove("dragging"));
+      card.addEventListener("dragover", e => e.preventDefault());
+      card.addEventListener("drop", e => { e.preventDefault(); reorderByDrop(e.dataTransfer.getData("text/plain"), img.id); });
+      list.appendChild(card);
+    });
+    $("emptyList").hidden = !!state.images.length;
+    list.hidden = !state.images.length;
+    $("imageCount").textContent = `(${state.images.length})`;
+    $("statCount").textContent = `이미지 개수: ${state.images.length}`;
+    $("footerCount").textContent = `총 ${state.images.length}개 이미지`;
+    $("selectedStatus").textContent = `선택된 항목: ${state.images.find(i => i.id === state.selectedId)?.name || "없음"}`;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[c]);
+  }
+
+  function targetMeasure() {
+    if (!state.images.length || state.settings.fitMode === "original") return null;
+    const measures = state.images.map(img => state.settings.direction === "vertical" ? img.width : img.height);
+    if (state.settings.fitMode === "first") return measures[0];
+    if (state.settings.fitMode === "largest") return Math.max(...measures);
+    if (state.settings.fitMode === "smallest") return Math.min(...measures);
+    return Math.max(1, Number(state.settings.customSize) || 1);
+  }
+
+  function calculateLayout() {
+    const s = state.settings;
+    const borderExtra = s.borderEnabled && s.borderPosition === "outside" ? s.borderWidth * 2 : 0;
+    const target = targetMeasure();
+    const tiles = state.images.map(img => {
+      let scale = 1;
+      if (target) scale = target / (s.direction === "vertical" ? img.width : img.height);
+      const imageWidth = img.width * scale;
+      const imageHeight = img.height * scale;
+      return { img, imageWidth, imageHeight, width: imageWidth + borderExtra, height: imageHeight + borderExtra, borderExtra };
+    });
+    const m = s.margins;
+    let contentWidth = 0, contentHeight = 0;
+    if (s.direction === "vertical") {
+      contentWidth = tiles.length ? Math.max(...tiles.map(t => t.width)) : 0;
+      contentHeight = tiles.reduce((sum, t) => sum + t.height, 0) + Math.max(0, tiles.length - 1) * s.gap;
+      let y = m.top;
+      tiles.forEach(tile => { tile.x = m.left + (contentWidth - tile.width) / 2; tile.y = y; y += tile.height + s.gap; });
+    } else {
+      contentWidth = tiles.reduce((sum, t) => sum + t.width, 0) + Math.max(0, tiles.length - 1) * s.gap;
+      contentHeight = tiles.length ? Math.max(...tiles.map(t => t.height)) : 0;
+      let x = m.left;
+      tiles.forEach(tile => { tile.x = x; tile.y = m.top + (contentHeight - tile.height) / 2; x += tile.width + s.gap; });
+    }
+    return { width: Math.max(1, Math.ceil(contentWidth + m.left + m.right)), height: Math.max(1, Math.ceil(contentHeight + m.top + m.bottom)), contentWidth, contentHeight, tiles };
+  }
+
+  function roundRectPath(ctx, x, y, width, height, radius) {
+    const r = Math.max(0, Math.min(radius, width / 2, height / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + width - r, y); ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+    ctx.lineTo(x + width, y + height - r); ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    ctx.lineTo(x + r, y + height); ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function drawComposition(canvas, scale = 1, forceOpaque = false) {
+    const layout = calculateLayout();
+    const width = Math.max(1, Math.round(layout.width * scale));
+    const height = Math.max(1, Math.round(layout.height * scale));
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    const s = state.settings;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, layout.width, layout.height);
+    const opaque = forceOpaque || !s.transparentBackground;
+    if (opaque) { ctx.fillStyle = s.backgroundColor; ctx.fillRect(0, 0, layout.width, layout.height); }
+
+    if (s.gap > 0 && layout.tiles.length > 1) {
+      ctx.save();
+      if (s.transparentGap) ctx.globalCompositeOperation = "destination-out";
+      else ctx.fillStyle = s.gapColor;
+      for (let i = 0; i < layout.tiles.length - 1; i++) {
+        const tile = layout.tiles[i];
+        const rect = s.direction === "vertical"
+          ? { x: s.margins.left, y: tile.y + tile.height, w: layout.contentWidth, h: s.gap }
+          : { x: tile.x + tile.width, y: s.margins.top, w: s.gap, h: layout.contentHeight };
+        ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      }
+      ctx.restore();
+    }
+
+    layout.tiles.forEach(tile => {
+      const bw = s.borderEnabled ? s.borderWidth : 0;
+      const outside = s.borderEnabled && s.borderPosition === "outside";
+      const outerX = tile.x, outerY = tile.y, outerW = tile.width, outerH = tile.height;
+      const imageX = outerX + (outside ? bw : 0), imageY = outerY + (outside ? bw : 0);
+      const radius = s.roundedEnabled ? s.radius : 0;
+      if (radius > 0 && s.cornerFill !== "background") {
+        if (s.cornerFill === "transparent") ctx.clearRect(outerX, outerY, outerW, outerH);
+        else { ctx.fillStyle = s.borderColor; ctx.fillRect(outerX, outerY, outerW, outerH); }
+      }
+      ctx.save();
+      roundRectPath(ctx, outerX, outerY, outerW, outerH, radius);
+      ctx.clip();
+      ctx.drawImage(tile.img.source, imageX, imageY, tile.imageWidth, tile.imageHeight);
+      ctx.restore();
+      if (s.borderEnabled && bw > 0) {
+        ctx.save();
+        ctx.strokeStyle = s.borderColor; ctx.lineWidth = bw;
+        const inset = bw / 2;
+        roundRectPath(ctx, outerX + inset, outerY + inset, outerW - bw, outerH - bw, Math.max(0, radius - inset));
+        ctx.stroke(); ctx.restore();
+      }
+    });
+    return layout;
+  }
+
+  function renderPreview() {
+    if (!state.images.length) {
+      previewCanvas.style.display = "none";
+      $("emptyPreview").hidden = false;
+      state.layout = null;
+      updateStats();
+      return;
+    }
+    const layout = calculateLayout();
+    const previewScale = Math.min(1, MAX_PREVIEW_DIMENSION / Math.max(layout.width, layout.height));
+    drawComposition(previewCanvas, previewScale, false);
+    state.layout = layout;
+    previewCanvas.style.display = "block";
+    $("emptyPreview").hidden = true;
+    applyZoom();
+    updateStats();
+  }
+
+  function applyZoom() {
+    if (!state.layout) return;
+    const viewport = $("previewViewport");
+    let z = state.zoom;
+    if (z === "fit") z = Math.min((viewport.clientWidth - 54) / state.layout.width, (viewport.clientHeight - 54) / state.layout.height, 1);
+    previewCanvas.style.width = `${Math.max(1, state.layout.width * z)}px`;
+    previewCanvas.style.height = `${Math.max(1, state.layout.height * z)}px`;
+    document.querySelectorAll("[data-zoom]").forEach(b => b.classList.toggle("active", String(b.dataset.zoom) === String(state.zoom)));
+  }
+
+  function updateStats() {
+    if (!state.layout) {
+      $("actualSize").textContent = "이미지를 추가하면 실제 크기가 표시됩니다.";
+      $("outputSize").textContent = "출력 크기: —"; $("pixelCount").textContent = "총 픽셀: —"; $("warningBox").hidden = true;
+      return;
+    }
+    const w = Math.round(state.layout.width * state.settings.outputScale), h = Math.round(state.layout.height * state.settings.outputScale), pixels = w * h;
+    $("actualSize").textContent = `실제 크기: ${w.toLocaleString()} × ${h.toLocaleString()} px`;
+    $("outputSize").textContent = `출력 크기: ${w.toLocaleString()} × ${h.toLocaleString()} px`;
+    $("pixelCount").textContent = `총 픽셀: ${pixels.toLocaleString()}`;
+    const approx = pixels * 4 / 1024 / 1024;
+    const warning = $("warningBox");
+    if (w > MAX_DIMENSION || h > MAX_DIMENSION || pixels > MAX_PIXELS) {
+      warning.hidden = false;
+      warning.textContent = `완성 이미지가 매우 큽니다 (예상 메모리 ${Math.round(approx).toLocaleString()}MB). 출력 배율을 낮추거나 분할 저장을 사용해 주세요.`;
+    } else if (approx > 300) {
+      warning.hidden = false;
+      warning.textContent = `저장 시 약 ${Math.round(approx).toLocaleString()}MB의 메모리를 사용할 수 있습니다.`;
+    } else warning.hidden = true;
+  }
+
+  function renderAll() { renderImageList(); renderPreview(); updateHistoryButtons(); }
+
+  function updateSetting(key, value, render = true) {
+    pushHistory();
+    state.settings[key] = value;
+    if (render) renderAll();
+  }
+
+  function syncControls() {
+    const s = state.settings;
+    document.querySelectorAll("[data-direction]").forEach(b => b.classList.toggle("active", b.dataset.direction === s.direction));
+    $("fitMode").value = s.fitMode; $("customSize").value = s.customSize;
+    $("gapNumber").value = s.gap; $("gapRange").value = Math.min(100, s.gap); $("gapColor").value = s.gapColor; $("transparentGap").checked = s.transparentGap;
+    $("borderEnabled").checked = s.borderEnabled; $("borderNumber").value = s.borderWidth; $("borderRange").value = Math.min(40, s.borderWidth); $("borderColor").value = s.borderColor;
+    document.querySelector(`input[name=borderPosition][value=${s.borderPosition}]`).checked = true;
+    $("roundedEnabled").checked = s.roundedEnabled; $("radiusNumber").value = s.radius; $("radiusRange").value = Math.min(100, s.radius); $("cornerFill").value = s.cornerFill;
+    Object.entries(s.margins).forEach(([k,v]) => $(`margin${k[0].toUpperCase()+k.slice(1)}`).value = v);
+    $("backgroundColor").value = s.backgroundColor; $("transparentBackground").checked = s.transparentBackground;
+    $("format").value = s.format; $("qualityNumber").value = Math.round(s.quality * 100); $("qualityRange").value = Math.round(s.quality * 100); $("outputScale").value = s.outputScale; $("splitMode").value = s.splitMode;
+    $("linkMargins").classList.toggle("active", state.marginsLinked);
+    updateConditionalControls();
+  }
+
+  function updateConditionalControls() {
+    const s = state.settings;
+    const measure = s.direction === "vertical" ? "너비" : "높이";
+    const fit = $("fitMode");
+    [...fit.options].forEach(o => {
+      const map = { first:`첫 번째 이미지의 ${measure}에 맞추기`, largest:`가장 큰 이미지의 ${measure}에 맞추기`, smallest:`가장 작은 이미지의 ${measure}에 맞추기`, original:"원본 크기 유지", custom:`사용자 지정 ${measure}에 맞추기` };
+      o.textContent = map[o.value];
+    });
+    $("customSizeLabel").textContent = measure; $("customSizeRow").hidden = s.fitMode !== "custom";
+    $("borderOptions").classList.toggle("disabled", !s.borderEnabled); $("roundedOptions").classList.toggle("disabled", !s.roundedEnabled);
+    $("qualityRow").hidden = s.format === "png";
+    if (s.format !== "png" && s.transparentBackground) {
+      $("transparentBackground").checked = false; s.transparentBackground = false;
+      toast("JPG와 WEBP 저장에는 선택한 배경색을 사용합니다.");
+    }
+    const ext = s.format === "jpeg" ? "jpg" : s.format;
+    $("saveButton").textContent = `저장 (${ext.toUpperCase()})`;
+    const currentName = $("fileName").value;
+    if (!currentName) $("fileName").value = defaultFileName(ext);
+    else $("fileName").value = currentName.replace(/\.(png|jpe?g|webp)$/i, `.${ext}`);
+  }
+
+  function defaultFileName(ext = "png") {
+    const d = new Date(), p = n => String(n).padStart(2, "0");
+    return `merged-image-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.${ext}`;
+  }
+
+  function cleanFileName(name, ext) {
+    const cleaned = (name || defaultFileName(ext)).replace(/[<>:"/\\|?*\x00-\x1f]/g, "-").replace(/\.+$/g, "").trim() || `merged-image.${ext}`;
+    return cleaned.replace(/\.(png|jpe?g|webp)$/i, "") + `.${ext}`;
+  }
+
+  function setStatus(text) { $("saveStatus").textContent = text; }
+
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("파일 변환에 실패했습니다.")), type, quality));
+  }
+
+  async function createOutputCanvas() {
+    if (!state.images.length) throw new Error("먼저 이미지를 추가해 주세요.");
+    const layout = calculateLayout();
+    const scale = state.settings.outputScale;
+    const w = Math.round(layout.width * scale), h = Math.round(layout.height * scale), pixels = w * h;
+    if ((w > MAX_DIMENSION || h > MAX_DIMENSION || pixels > MAX_PIXELS) && state.settings.splitMode === "none") throw new Error("현재 브라우저에서 처리 가능한 최대 크기를 초과했습니다. 출력 배율을 낮추거나 분할 저장을 사용해 주세요.");
+    const canvas = document.createElement("canvas");
+    drawComposition(canvas, scale, state.settings.format !== "png");
+    return canvas;
+  }
+
+  async function saveBlob(blob, name, usePicker = true) {
+    if (usePicker && window.showSaveFilePicker) {
+      const ext = name.split(".").pop();
+      const mime = blob.type || `image/${ext}`;
+      const handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: `${ext.toUpperCase()} 이미지`, accept: { [mime]: [`.${ext}`] } }] });
+      const writable = await handle.createWritable(); await writable.write(blob); await writable.close();
+      return;
+    }
+    const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  async function saveSplit(canvas, type, quality, name) {
+    const mode = state.settings.splitMode === "auto" ? (canvas.height >= canvas.width ? "height" : "width") : state.settings.splitMode;
+    const limit = 12000;
+    const total = mode === "height" ? canvas.height : canvas.width;
+    const parts = Math.ceil(total / limit);
+    for (let i = 0; i < parts; i++) {
+      setStatus(`파일 변환 중… ${i + 1}/${parts}`);
+      const part = document.createElement("canvas");
+      const offset = i * limit, size = Math.min(limit, total - offset);
+      part.width = mode === "height" ? canvas.width : size; part.height = mode === "height" ? size : canvas.height;
+      part.getContext("2d").drawImage(canvas, mode === "height" ? 0 : offset, mode === "height" ? offset : 0, part.width, part.height, 0, 0, part.width, part.height);
+      const blob = await canvasToBlob(part, type, quality);
+      const partName = name.replace(/(\.[^.]+)$/, `_part${String(i + 1).padStart(2,"0")}$1`);
+      await saveBlob(blob, partName, false);
+    }
+  }
+
+  async function saveImage(share = false) {
+    if (state.busy) return;
+    state.busy = true; $("saveButton").disabled = true; $("shareButton").disabled = true;
+    try {
+      setStatus("이미지 생성 중…");
+      const canvas = await createOutputCanvas();
+      const format = state.settings.format, type = `image/${format}`, ext = format === "jpeg" ? "jpg" : format;
+      const name = cleanFileName($("fileName").value, ext); $("fileName").value = name;
+      if (state.settings.splitMode !== "none") await saveSplit(canvas, type, state.settings.quality, name);
+      else {
+        setStatus("파일 변환 중…");
+        const blob = await canvasToBlob(canvas, type, state.settings.quality);
+        const file = new File([blob], name, { type });
+        if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "이어붙인 이미지" });
+        else await saveBlob(blob, name, !share);
+      }
+      setStatus("저장 완료"); toast("이미지를 저장했습니다.");
+    } catch (error) {
+      if (error?.name === "AbortError") setStatus("저장이 취소되었습니다.");
+      else { setStatus("저장 실패"); toast(error.message || "저장 중 오류가 발생했습니다."); }
+    } finally {
+      state.busy = false; $("saveButton").disabled = false; $("shareButton").disabled = false;
+      setTimeout(() => { if (!state.busy) setStatus(""); }, 3000);
+    }
+  }
+
+  async function pasteImages() {
+    try {
+      const items = await navigator.clipboard.read(); const files = [];
+      for (const item of items) for (const type of item.types.filter(t => supportedTypes.has(t))) files.push(new File([await item.getType(type)], `clipboard-${Date.now()}.${type.split("/")[1]}`, { type }));
+      if (!files.length) throw new Error("클립보드에 지원되는 이미지가 없습니다.");
+      await addFiles(files);
+    } catch (error) { toast(error.message || "클립보드 이미지를 읽을 수 없습니다."); }
+  }
+
+  async function addSamples() {
+    const palettes = [["#8ed0ff","#163d6b"],["#c7e58a","#35683e"],["#f6c4a7","#9d3f4c"],["#d6c4ff","#4c3f9d"]];
+    const files = [];
+    for (let i = 0; i < palettes.length; i++) {
+      const c = document.createElement("canvas"); c.width = 720; c.height = 760 + i * 100;
+      const x = c.getContext("2d"), g = x.createLinearGradient(0,0,c.width,c.height); g.addColorStop(0,palettes[i][0]); g.addColorStop(1,palettes[i][1]); x.fillStyle=g; x.fillRect(0,0,c.width,c.height);
+      x.fillStyle="rgba(255,255,255,.9)"; x.font="700 48px Arial"; x.fillText(`샘플 이미지 ${i+1}`,48,86); x.fillStyle="rgba(255,255,255,.25)"; x.beginPath(); x.arc(520,230+i*70,150,0,Math.PI*2); x.fill();
+      files.push(new File([await canvasToBlob(c,"image/png")], `sample-${i+1}.png`, {type:"image/png"}));
+    }
+    await addFiles(files);
+  }
+
+  function resetAll() {
+    if (!state.images.length || confirm("현재 작업을 모두 지우고 새로 시작할까요?")) {
+      pushHistory(); state.images = []; state.selectedId = null; renderAll();
+    }
+  }
+
+  function bindRange(numberId, rangeId, key, transform = Number) {
+    const num = $(numberId), range = $(rangeId);
+    const apply = value => { const v = Math.max(0, transform(value)); num.value = v; range.value = Math.min(Number(range.max), v); updateSetting(key, v); };
+    num.addEventListener("change", e => apply(e.target.value)); range.addEventListener("input", e => { num.value = e.target.value; state.settings[key] = transform(e.target.value); renderPreview(); });
+    range.addEventListener("change", e => { pushHistory(); state.settings[key] = transform(e.target.value); renderAll(); });
+  }
+
+  function bindControls() {
+    [$("pickOne"),$("pickMany"),$("emptyPick"),$("previewPick"),$("openProject")].forEach(b => b.addEventListener("click", () => fileInput.click()));
+    fileInput.addEventListener("change", async e => { await addFiles(e.target.files); e.target.value = ""; });
+    $("pasteButton").addEventListener("click", pasteImages); $("sampleButton").addEventListener("click", addSamples);
+    $("resetButton").addEventListener("click", resetAll); $("clearAll").addEventListener("click", () => { if (state.images.length && confirm("모든 이미지를 삭제할까요?")) { pushHistory(); state.images=[]; state.selectedId=null; renderAll(); } });
+    $("helpButton").addEventListener("click", () => $("helpDialog").showModal());
+    document.querySelectorAll("[data-direction]").forEach(b => b.addEventListener("click", () => { updateSetting("direction", b.dataset.direction); syncControls(); }));
+    $("fitMode").addEventListener("change", e => { updateSetting("fitMode", e.target.value); syncControls(); });
+    $("customSize").addEventListener("change", e => updateSetting("customSize", Math.max(1, Number(e.target.value)||1)));
+    bindRange("gapNumber","gapRange","gap"); bindRange("borderNumber","borderRange","borderWidth"); bindRange("radiusNumber","radiusRange","radius");
+    $("gapColor").addEventListener("input", e => { state.settings.gapColor=e.target.value; renderPreview(); }); $("gapColor").addEventListener("change", e => updateSetting("gapColor",e.target.value));
+    $("transparentGap").addEventListener("change", e => updateSetting("transparentGap",e.target.checked));
+    $("borderEnabled").addEventListener("change", e => { updateSetting("borderEnabled",e.target.checked); syncControls(); });
+    $("borderColor").addEventListener("input", e => { state.settings.borderColor=e.target.value; renderPreview(); }); $("borderColor").addEventListener("change", e => updateSetting("borderColor",e.target.value));
+    document.querySelectorAll("input[name=borderPosition]").forEach(r => r.addEventListener("change", e => updateSetting("borderPosition",e.target.value)));
+    $("roundedEnabled").addEventListener("change", e => { updateSetting("roundedEnabled",e.target.checked); syncControls(); }); $("cornerFill").addEventListener("change", e => updateSetting("cornerFill",e.target.value));
+    ["top","right","bottom","left"].forEach(side => {
+      const el=$(`margin${side[0].toUpperCase()+side.slice(1)}`);
+      el.addEventListener("change", e => { pushHistory(); const value=Math.max(0,Number(e.target.value)||0); if(state.marginsLinked) Object.keys(state.settings.margins).forEach(k=>state.settings.margins[k]=value); else state.settings.margins[side]=value; syncControls(); renderAll(); });
+    });
+    $("linkMargins").addEventListener("click", () => { state.marginsLinked=!state.marginsLinked; $("linkMargins").classList.toggle("active",state.marginsLinked); });
+    $("backgroundColor").addEventListener("input", e=>{state.settings.backgroundColor=e.target.value;renderPreview();}); $("backgroundColor").addEventListener("change",e=>updateSetting("backgroundColor",e.target.value));
+    $("transparentBackground").addEventListener("change",e=>updateSetting("transparentBackground",e.target.checked));
+    $("format").addEventListener("change",e=>{updateSetting("format",e.target.value,false);syncControls();renderAll();});
+    const setQuality=v=>{state.settings.quality=Number(v)/100;$("qualityNumber").value=v;$("qualityRange").value=v};
+    $("qualityNumber").addEventListener("change",e=>{pushHistory();setQuality(e.target.value)}); $("qualityRange").addEventListener("input",e=>setQuality(e.target.value));
+    $("outputScale").addEventListener("change",e=>updateSetting("outputScale",Number(e.target.value))); $("splitMode").addEventListener("change",e=>updateSetting("splitMode",e.target.value,false));
+    $("saveButton").addEventListener("click",()=>saveImage(false)); $("shareButton").addEventListener("click",()=>saveImage(true));
+    $("undoButton").addEventListener("click",undo); $("redoButton").addEventListener("click",redo);
+    document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",()=>{state.zoom=b.dataset.zoom==="fit"?"fit":Number(b.dataset.zoom);applyZoom()}));
+    $("zoomIn").addEventListener("click",()=>{state.zoom=state.zoom==="fit"?.5:Math.min(4,Number(state.zoom)*1.25);applyZoom()}); $("zoomOut").addEventListener("click",()=>{state.zoom=state.zoom==="fit"?.5:Math.max(.1,Number(state.zoom)/1.25);applyZoom()});
+    document.querySelectorAll(".mobile-tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".mobile-tab").forEach(t=>t.classList.toggle("active",t===tab));document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("active-mobile",p.dataset.panel===tab.dataset.mobilePanel));if(tab.dataset.mobilePanel==="preview")setTimeout(applyZoom,0)}));
+    window.addEventListener("resize",()=>{if(state.zoom==="fit")applyZoom()});
+    let dragDepth=0; document.addEventListener("dragenter",e=>{if(e.dataTransfer?.types.includes("Files")){dragDepth++;$("dropOverlay").classList.add("show")}}); document.addEventListener("dragleave",()=>{if(--dragDepth<=0){dragDepth=0;$("dropOverlay").classList.remove("show")}}); document.addEventListener("dragover",e=>{if(e.dataTransfer?.types.includes("Files"))e.preventDefault()}); document.addEventListener("drop",e=>{dragDepth=0;$("dropOverlay").classList.remove("show");if(e.dataTransfer?.files?.length){e.preventDefault();addFiles(e.dataTransfer.files)}});
+    document.addEventListener("paste",e=>{const files=Array.from(e.clipboardData?.items||[]).filter(i=>i.kind==="file"&&i.type.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);if(files.length){e.preventDefault();addFiles(files)}});
+    document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveImage(false)}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo()}else if(e.key==="Delete"&&state.selectedId&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){removeImage(state.selectedId)}});
+    let panning=false,startX=0,startY=0,scrollX=0,scrollY=0; const vp=$("previewViewport"); vp.addEventListener("pointerdown",e=>{if(e.target===previewCanvas&&state.zoom!=="fit"){panning=true;startX=e.clientX;startY=e.clientY;scrollX=vp.scrollLeft;scrollY=vp.scrollTop;vp.setPointerCapture(e.pointerId);vp.style.cursor="grabbing"}}); vp.addEventListener("pointermove",e=>{if(panning){vp.scrollLeft=scrollX-(e.clientX-startX);vp.scrollTop=scrollY-(e.clientY-startY)}}); vp.addEventListener("pointerup",()=>{panning=false;vp.style.cursor=""});
+  }
+
+  $("fileName").value = defaultFileName();
+  bindControls(); syncControls(); renderAll();
+})();
+
+</script>
+</body>
+</html>
